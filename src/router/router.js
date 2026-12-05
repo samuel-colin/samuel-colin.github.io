@@ -4,6 +4,7 @@
  */
 import {useData} from "../composables/data.js"
 import RouterView from "../vue/core/RouterView.vue"
+import BlogPage from "../vue/blog/BlogPage.vue"
 import {createRouter, createWebHistory} from "vue-router"
 
 export function createAppRouter() {
@@ -17,6 +18,12 @@ export function createAppRouter() {
         name: homeSection['id'],
         component: RouterView
     }]
+
+    routeList.push({
+        path: '/blog/:slug?',
+        name: 'blog',
+        component: BlogPage
+    })
 
     /** Create Section Routes **/
     for(let i = 1 ; i < sections.length ; i++) {
