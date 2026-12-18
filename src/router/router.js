@@ -4,6 +4,7 @@
  */
 import {useData} from "../composables/data.js"
 import RouterView from "../vue/core/RouterView.vue"
+import RgaaPage from "../vue/core/RgaaPage.vue"
 import {createRouter, createWebHistory} from "vue-router"
 
 export function createAppRouter() {
@@ -28,6 +29,13 @@ export function createAppRouter() {
             component: RouterView
         })
     }
+
+    /** RGAA Page **/
+    routeList.push({
+        path: '/rgaa',
+        name: 'rgaa',
+        component: RgaaPage
+    })
 
     /** Wildcard Route **/
     routeList.push({
