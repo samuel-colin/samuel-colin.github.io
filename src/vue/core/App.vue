@@ -1,16 +1,19 @@
 <template>
-    <!-- Feedbacks -->
-    <FeedbackView ref="feedbackView"/>
+    <router-view v-if="route.name === 'rgaa'"/>
+    <template v-else>
+        <!-- Feedbacks -->
+        <FeedbackView ref="feedbackView"/>
 
-    <!-- Preloader -->
-    <Loader ref="loader"
-            @shown="_onPreloaderShown"
-            @hiding="_onPreloaderHiding"/>
+        <!-- Preloader -->
+        <Loader ref="loader"
+                @shown="_onPreloaderShown"
+                @hiding="_onPreloaderHiding"/>
 
-    <!-- App Content -->
-    <Layout ref="pageWrapper">
-        <router-view/>
-    </Layout>
+        <!-- App Content -->
+        <Layout ref="pageWrapper">
+            <router-view/>
+        </Layout>
+    </template>
 </template>
 
 <script setup>
@@ -20,13 +23,14 @@ import Layout from "../core/Layout.vue"
 import {computed, onMounted, ref} from "vue"
 import {useData} from "../../composables/data.js"
 import {useLayout} from "../../composables/layout.js"
-import {useRouter} from "vue-router"
+import {useRoute, useRouter} from "vue-router"
 import {useNavigation} from "/src/composables/navigation.js"
 
 const data = useData()
 const layout = useLayout()
 const navigation = useNavigation()
 const router = useRouter()
+const route = useRoute()
 
 const feedbackView = ref(null)
 const loader = ref(null)
@@ -37,6 +41,10 @@ const preloaderEnabled = computed(() => {
 })
 
 onMounted(() => {
+    if(route.name === 'rgaa') {
+        return
+    }
+
     layout.setFeedbackView(feedbackView)
     if(preloaderEnabled.value) {
         loader.value.run()

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RGAA version par version</title>
+<meta name="claude:search" content="Explorateur du RGAA, le référentiel français d’accessibilité numérique : un onglet par version (RGAA 3 2017, 4.0, 4.1, 4.1.1, 4.1.2 en vigueur, RGAA 5 en version bêta avec ses référentiels web, mobile et bureautique) avec critères, tests, cas particuliers, notes techniques, méthodologies et glossaire. Un comparateur affiche le diff mot à mot entre deux versions et une chronologie fléchée résume les révisions. Style minimaliste, blanc et gris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0c);--ink:light-dark(#0b0b0c,#ededef);--mute:light-dark(#6b6b72,#8f8f98);--red:light-dark(#ce2c31,#ff6369);--slate:light-dark(#0b0b0c,#ededef);--panel:light-dark(#f5f5f6,#161618);--rule:light-dark(#ececee,#232326);--ins:light-dark(#e3f6e8,#12321d);--insk:light-dark(#18794e,#7ee2a8);--del:light-dark(#fdecec,#3b1517);--delk:light-dark(#ce2c31,#ff9592)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-size:inherit;font-weight:600;letter-spacing:-.025em;line-height:1.1;margin:0}
+a{color:var(--slate)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+code{font:.88em "Geist Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:0 .25em;border-radius:3px;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.scroll{overflow-x:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="sr skip" href="#main">Aller au contenu</a>
+
+<style>
+.skip:focus{position:fixed;left:8px;top:8px;width:auto;height:auto;clip:auto;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:9}
+.site-return{border-bottom:1px solid #000;background:#000;font-size:13px}
+.site-return .wrap{min-height:34px;display:flex;align-items:center}
+.site-return a{color:#fff;text-decoration:none}
+.site-return a:hover{color:#fff;text-decoration:underline}
+header.top{border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding-block:16px}
+.brand{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.03em}
+.brand::before{content:"";align-self:center;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.brand span{font-weight:400;color:var(--mute);letter-spacing:-.01em}
+header.top p{margin:0;color:var(--mute);font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.tabs .wrap{display:flex;align-items:stretch;gap:4px;overflow-x:auto;scrollbar-width:thin}
+[role=tab]{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:12px 14px;min-height:52px;cursor:pointer;font-weight:500;font-size:16px;color:light-dark(#3f3f46,#c9c9cf);border-bottom:2px solid transparent;margin-bottom:-1px}
+[role=tab]:hover{color:var(--ink);background:var(--panel)}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--red);font-weight:600}
+[role=tab] small{font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:99px;color:light-dark(#a51d22,#ffb3b0);background:light-dark(#fdecec,#3b1517)}
+[role=tab] small.b{background:none;border:1px dashed currentColor}
+#t-comparer{margin-left:auto;position:relative}
+#t-comparer::before{content:"";position:absolute;left:-3px;top:14px;bottom:14px;width:1px;background:var(--rule)}
+</style>
+<nav class="site-return" aria-label="Retour au site principal"><div class="wrap"><a href="https://samuel-colin.github.io/">← Retour au site principal</a></div></nav>
+<header class="top"><div class="wrap"><div class="brand">RGAA <span>version par version</span></div><p>Explorateur non officiel · sources DINUM, Licence Ouverte</p></div></header>
+<nav class="tabs" aria-label="Navigation principale"><div class="wrap" role="tablist" id="tablist" aria-label="Versions du RGAA">
+<button role="tab" id="t-apercu" aria-controls="apercu" aria-selected="true">Vue d’ensemble</button>
+<button role="tab" id="t-rgaa-3" aria-controls="rgaa-3" aria-selected="false" tabindex="-1">RGAA 3 (2017)</button>
+<button role="tab" id="t-rgaa-4-0" aria-controls="rgaa-4-0" aria-selected="false" tabindex="-1">RGAA 4.0</button>
+<button role="tab" id="t-rgaa-4-1" aria-controls="rgaa-4-1" aria-selected="false" tabindex="-1">4.1</button>
+<button role="tab" id="t-rgaa-4-1-1" aria-controls="rgaa-4-1-1" aria-selected="false" tabindex="-1">4.1.1</button>
+<button role="tab" id="t-rgaa-4-1-2" aria-controls="rgaa-4-1-2" aria-selected="false" tabindex="-1">4.1.2 <small>en vigueur</small></button>
+<button role="tab" id="t-rgaa-5" aria-controls="rgaa-5" aria-selected="false" tabindex="-1">RGAA 5 <small class="b">bêta</small></button>
+<button role="tab" id="t-comparer" aria-controls="comparer" aria-selected="false" tabindex="-1">Comparer les versions</button>
+</div></nav>
+
+<main id="main">
+
+<style>
+.hero{padding-block:clamp(40px,8vw,96px) 32px}
+.hero h1{font-size:clamp(36px,5.6vw,56px);max-width:16ch;letter-spacing:-.04em}
+.hero .lede{font-size:18px;color:var(--mute);max-width:58ch;margin:18px 0 0}
+.load{color:var(--mute);font-size:14px;margin-top:10px}
+.chrono{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:56px 0 0;padding:0;list-style:none}
+.chrono>li{display:flex}
+.ev{position:relative;width:100%;display:flex;flex-direction:column;text-align:left;border:0;background:none;padding:0 10px 0 0;cursor:pointer;color:inherit;font:inherit}
+.ev .y{font-size:13px;font-weight:500;color:var(--mute)}
+.ev .ax{position:relative;height:44px}
+.ev .dot{position:absolute;left:0;top:18px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.ev.cur .dot{background:var(--red)}
+.ev.fut .dot{background:var(--bg);border:1.5px solid var(--mute)}
+.ev .ar{position:absolute;left:18px;right:8px;top:22.5px;height:1px;background:color-mix(in srgb,var(--mute) 60%,transparent)}
+.ev .ar::after{content:"";position:absolute;right:-2px;top:-6px;border-style:solid;border-width:4px 0 4px 7px;border-color:transparent transparent transparent var(--mute);top:-4px}
+.ev .ar.dash{background:repeating-linear-gradient(90deg,var(--mute) 0 4px,transparent 4px 8px)}
+.ev .ar.dash::after{border-left-color:var(--mute)}
+.ev .ar span{position:absolute;left:0;right:14px;bottom:6px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev b{font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.ev small{font-size:14px;color:var(--mute);line-height:1.35;margin-top:4px}
+.ev .tl{display:none}
+.ev.cur .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 22%,transparent)}.ev:hover b{color:var(--red)}
+@media(max-width:700px){.chrono{grid-template-columns:1fr}.ev{display:grid;grid-template-columns:30px minmax(0,1fr);padding:0}.ev>*:not(.ax){grid-column:2}.ev .ax{grid-column:1;grid-row:1/span 4;height:auto}.ev .dot{top:6px;left:2px}
+.ev .ar{left:6.5px;top:26px;bottom:6px;right:auto;width:1px;height:auto}.ev .ar.dash{background:repeating-linear-gradient(180deg,var(--mute) 0 4px,transparent 4px 8px)}
+.ev .ar::after{right:auto;top:auto;left:-4px;bottom:-4px;border-width:7px 4.5px 0 4.5px;border-color:var(--mute) transparent transparent transparent}.ev .ar.dash::after{border-color:var(--mute) transparent transparent transparent}
+.ev .ar span{display:none}.ev .tl{display:block;font-size:14px;color:var(--mute);padding:10px 0 18px}}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+</style>
+<section id="apercu" role="tabpanel" aria-labelledby="t-apercu">
+<div class="wrap hero">
+<h1>Le RGAA, version par version</h1>
+<p class="lede">Le Référentiel général d’amélioration de l’accessibilité traduit les WCAG en critères et tests vérifiables. Chaque onglet ouvre le texte intégral d’une version ; l’onglet « Comparer » montre, mot à mot, ce qui a changé de l’une à l’autre.</p>
+<p class="load" id="load" role="status">Chargement du référentiel…</p>
+<ol class="chrono" id="steps" aria-label="Chronologie des versions du RGAA"></ol>
+<p class="cap">Chaque flèche indique la nature de la révision. RGAA 3 inclut 31 critères de niveau AAA, retirés en version 4.</p>
+</div>
+
+<style>
+.band{padding-block:clamp(40px,6vw,80px)}
+.panel{background:var(--bg);border-top:1px solid var(--rule)}
+.trans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.trans article{padding:20px;border:1px solid var(--rule);border-radius:12px}
+.trans h3{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;margin-bottom:10px}
+.trans p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.trans .k{font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.trans button{background:none;border:0;padding:0;color:var(--ink);font-weight:500;cursor:pointer;min-height:44px;font-size:15px}
+.h2row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.h2row h2{font-size:clamp(24px,3vw,32px)}
+.matrix{width:100%;border-collapse:collapse;font-size:15px}
+.matrix th,.matrix td{padding:10px 8px;font-variant-numeric:tabular-nums;font-weight:400;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+.matrix thead th{font-size:13px;color:var(--mute);font-weight:500}
+.matrix td.v{white-space:nowrap;width:15%}
+</style>
+<div class="panel band"><div class="wrap">
+<div class="h2row"><h2>Ce qui a changé à chaque révision</h2><span class="cap">Comptages calculés sur le texte, différences typographiques ignorées</span></div>
+<div class="trans" id="trans"></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<div class="h2row"><h2>Les 13 thématiques, critère par critère</h2><span class="cap">Nombre de critères par thématique</span></div>
+<div class="scroll"><table class="matrix" id="matrix"></table></div>
+</div></div>
+</section>
+
+<style>
+.vhead{padding-block:48px 16px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:end}
+.vhead h1{font-size:clamp(32px,4.6vw,48px);letter-spacing:-.04em}
+.vhead p{margin:12px 0 0;max-width:62ch;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.figs{display:flex;gap:22px;justify-content:flex-end;flex-wrap:wrap}
+.figs div{text-align:right}
+.figs b{display:block;font-size:36px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.vhead{grid-template-columns:1fr}.figs{justify-content:flex-start}.figs div{text-align:left}}
+.tools{position:sticky;top:53px;z-index:4;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input[type=search]{flex:1 1 220px;min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--panel);border-radius:10px}
+.tools select{min-height:44px;padding:8px 10px;border:1px solid var(--rule);background:var(--bg);border-radius:10px;max-width:100%}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:6px 14px;min-height:36px;cursor:pointer;border-radius:7px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.count{font-size:14px;color:var(--mute)}
+.ghost{min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--bg);border-radius:10px;cursor:pointer}
+.theme :is(h2,h3){font-size:20px;margin:44px 0 6px}
+.theme :is(h2,h3) span{color:var(--mute);font-weight:500}
+details.crit{border-bottom:1px solid var(--rule)}
+details.crit>summary{cursor:pointer;padding:12px 0;display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:10px;list-style:none;align-items:baseline}
+details.crit>summary::-webkit-details-marker{display:none}
+details.crit>summary .id{font-weight:500;color:var(--mute);font-family:"Geist Mono",monospace;font-size:14px}
+details.crit>summary .lv{font-size:12px;font-weight:500;background:var(--panel);padding:1px 8px;border-radius:99px;color:var(--mute)}
+details.crit[open]>summary{font-weight:500}details.crit>summary:hover{color:var(--red)}
+.body{padding:0 0 18px 4.2em;font-size:15px}
+@media(max-width:600px){.body{padding-left:0}}
+.body :is(h3,h4){font-size:12px;font-weight:500;color:var(--mute);margin:20px 0 8px}
+.test{margin:0 0 12px;padding-left:14px;border-left:1px solid var(--rule)}
+.test b{font-family:"Geist Mono",monospace;font-weight:500;font-size:13px;color:var(--mute);margin-right:4px}
+.test ul,.body ul{margin:6px 0 0;padding-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--panel);padding:2px 10px;border-radius:99px;font-size:13px}
+details.meth summary{cursor:pointer;color:var(--mute);font-size:13px;min-height:32px}
+.mtxt{white-space:pre-line;background:var(--panel);padding:12px 14px;font-size:14px;border-radius:10px;margin-top:6px}
+a.gl{text-decoration:underline dotted;text-underline-offset:3px}
+dl.gloss dt{font-weight:700;margin-top:18px;scroll-margin-top:120px}
+dl.gloss dd{margin:4px 0 0;max-width:75ch;font-size:15px}
+dl.gloss dt.hit{background:var(--ins)}
+mark{background:var(--ins);color:inherit}
+.empty{padding:30px 0;color:var(--mute)}
+</style>
+<section id="rgaa-3" role="tabpanel" aria-labelledby="t-rgaa-3" hidden></section>
+<section id="rgaa-4-0" role="tabpanel" aria-labelledby="t-rgaa-4-0" hidden></section>
+<section id="rgaa-4-1" role="tabpanel" aria-labelledby="t-rgaa-4-1" hidden></section>
+<section id="rgaa-4-1-1" role="tabpanel" aria-labelledby="t-rgaa-4-1-1" hidden></section>
+<section id="rgaa-4-1-2" role="tabpanel" aria-labelledby="t-rgaa-4-1-2" hidden></section>
+
+<style>
+.cmp-head{padding-block:48px 10px}
+.cmp-head h1{font-size:clamp(32px,4.6vw,48px);letter-spacing:-.04em}
+.cmp-head p{max-width:66ch;margin:12px 0 0;color:var(--mute)}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:16px}
+.pick label{display:flex;flex-direction:column;font-size:13px;font-weight:500;color:var(--mute);gap:4px}
+.pick select{min-height:44px;padding:8px 12px;border:1px solid var(--rule);background:var(--bg);border-radius:10px;font-weight:500}
+.pick .sw{min-height:44px;min-width:44px;border:1px solid var(--rule);background:var(--bg);border-radius:10px;cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.presets button{border:1px solid var(--rule);background:var(--bg);border-radius:99px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px;color:var(--mute)}.presets button:hover{color:var(--ink);border-color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:15px}
+.opts label{display:flex;gap:8px;align-items:center;min-height:40px;cursor:pointer}
+.opts{color:var(--mute);font-size:14px}.opts input{width:18px;height:18px;accent-color:var(--ink)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:24px}
+.sum div{padding:16px;background:var(--panel);border-radius:12px}
+.sum b{display:block;font-size:32px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.sum b.r{color:var(--red)}
+.sum span{font-size:13px;color:var(--mute)}
+.note{border:1px solid var(--rule);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--mute);margin-top:12px}
+ins{background:var(--ins);color:var(--insk);text-decoration:underline;text-decoration-thickness:1px;border-radius:3px}
+del{background:var(--del);color:var(--delk);border-radius:3px}
+.dcard{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.dcard>header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.dcard>header b{font-family:"Geist Mono",monospace;font-weight:500;font-size:15px}
+.dcard>header .t{font-weight:500;flex-basis:100%}
+.tag{font-size:12px;font-weight:500;padding:1px 9px;border-radius:99px;background:var(--panel)}
+.tag.add{background:var(--ins);color:var(--insk)}.tag.rem{background:var(--del);color:var(--delk)}.tag.mod{background:var(--panel);color:var(--mute)}
+.drow{margin-top:10px;font-size:15px}
+.drow>.lbl{font-size:12px;font-weight:500;color:var(--mute);margin-bottom:2px}
+.dtxt{white-space:pre-line;overflow-wrap:anywhere}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.side>div{overflow-wrap:anywhere;padding:10px 12px;background:var(--panel);white-space:pre-line;border-radius:10px}
+.side>div::before{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-bottom:4px}
+.side>div:first-child::before{content:attr(data-v)}.side>div:last-child::before{content:attr(data-v)}
+@media(max-width:600px){.side{grid-template-columns:1fr}}
+.grp h2{font-size:20px;margin:40px 0 14px}
+.more{margin:14px 0;min-height:44px;padding:8px 18px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;border-radius:99px}
+</style>
+<section id="comparer" role="tabpanel" aria-labelledby="t-comparer" hidden>
+<div class="wrap cmp-head">
+<h1>Comparer deux versions</h1>
+<p>Choisissez une version de départ et une version d’arrivée. Les ajouts sont soulignés sur fond vert, les suppressions barrées sur fond rouge. Entre RGAA 3 et RGAA 4, la numérotation a changé : les critères sont rapprochés automatiquement par similarité de texte et de correspondance WCAG.</p>
+<div class="pick">
+<label for="ca">Version de départ<select id="ca"></select></label>
+<button class="sw" id="swap" type="button" aria-label="Inverser les versions">⇄</button>
+<label for="cb">Version d’arrivée<select id="cb"></select></label>
+</div>
+<div class="presets" id="presets" aria-label="Comparaisons fréquentes"></div>
+<div class="opts">
+<label><input type="checkbox" id="otypo" checked> Ignorer les différences typographiques (apostrophes, guillemets, espaces insécables)</label>
+<label><input type="checkbox" id="oside"> Affichage côte à côte</label>
+</div>
+<div class="opts" role="group" aria-label="Sections à comparer">
+<label><input type="checkbox" id="s-crit" checked> Critères et tests</label>
+<label><input type="checkbox" id="s-pc" checked> Cas particuliers et notes techniques</label>
+<label><input type="checkbox" id="s-ref" checked> Références WCAG</label>
+<label><input type="checkbox" id="s-meth" checked> Méthodologies de test</label>
+<label><input type="checkbox" id="s-gl" checked> Glossaire</label>
+</div>
+<input type="search" id="cq" placeholder="Filtrer (ex. 10.11, contraste, aria-label)" aria-label="Filtrer les différences" style="width:100%;margin-top:12px;min-height:44px;padding:8px 12px;border:1px solid var(--rule);background:var(--bg);border-radius:4px">
+<div class="sum" id="csum" aria-live="polite"></div>
+<div id="cnote"></div>
+</div>
+<div class="wrap" id="cout"></div>
+</section>
+
+<style>
+.r5{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px;padding-block:48px 64px}
+@media(max-width:800px){.r5{grid-template-columns:1fr}}
+.r5 h1{font-size:clamp(30px,4.2vw,44px);letter-spacing:-.04em}
+.r5 ul{padding-left:20px}.r5 li{margin-bottom:10px}
+.big{font-size:56px;font-weight:600;letter-spacing:-.05em;line-height:1}
+.r5 aside{background:var(--panel);border-radius:16px;padding:24px}
+.r5 aside p{margin:4px 0 18px}
+.beta{display:inline-block;margin:0 0 12px;padding:3px 12px;border-radius:99px;border:1px dashed var(--red);color:var(--red);font-size:13px;font-weight:500}
+#rgaa-5-list{border-top:1px solid var(--rule)}
+.src{font-size:14px;color:var(--mute)}
+</style>
+<section id="rgaa-5" role="tabpanel" aria-labelledby="t-rgaa-5" hidden>
+<div class="wrap r5">
+<div>
+<p class="beta">Version bêta · pas encore applicable</p>
+<h1>RGAA 5</h1>
+<p>La DINUM a mis en ligne une <strong>version bêta</strong> du RGAA 5 sur un site dédié. Ce texte n’est pas encore applicable et peut encore évoluer : <strong>le RGAA 4.1.2 reste la version en vigueur</strong>. Le site bêta n’indique pas de date d’entrée en application.</p>
+<h2 style="font-size:20px;margin-top:28px">Ce qui change</h2>
+<ul>
+<li><strong>Trois référentiels</strong> au lieu d’un : web (126 critères : sites internet, intranets, extranets), application mobile (106 critères : applications natives sur mobile ou tablette) et bureautique (51 critères : DOC, DOCX, ODT et PDF, hors formulaires PDF).</li>
+<li><strong>WCAG 2.2 et EN 301 549 v4.1.1</strong> comme base, au lieu de WCAG 2.1.</li>
+<li><strong>17 thématiques</strong> au lieu de 13. Quatre sont nouvelles : documentation et fonctionnalités d’accessibilité, outils d’édition, authentification et captcha, communication en temps réel.</li>
+<li><strong>Critères reformulés en affirmations</strong> (« Chaque image décorative est ignorée… » au lieu de « … est-elle ignorée ? »), certains renumérotés.</li>
+<li><strong>Nouveaux critères</strong>, par exemple la taille minimale des cibles (24 × 24 px), le focus au moins partiellement visible, l’aide toujours au même endroit, le glissement, la biométrie, l’authentification sans test cognitif. Trois critères en fusionnent d’autres (3.1, 7.3, 12.2) et des tests de 40 critères sont modifiés.</li>
+<li><strong>Points bloquants</strong> : un seul suffit pour que le service soit déclaré « non conforme », quel que soit son taux de conformité.</li>
+<li><strong>Obligations</strong> : l’Arcom est désignée autorité de contrôle et un téléservice de dépôt des déclarations d’accessibilité est annoncé.</li>
+</ul>
+</div>
+<aside>
+<div class="big">126</div><p>critères dans le référentiel web bêta, contre 106 dans le RGAA 4.1.2.</p>
+<div class="big">4.1.2</div><p>reste la version applicable tant que le RGAA 5 est en bêta.</p>
+<p class="src">Retours sur la bêta : par courriel à rgaa@design.numerique.gouv.fr ou par <a href="https://github.com/DISIC/RGAA5/pulls">pull request sur GitHub</a>.</p>
+<p class="src">Sources : <a href="https://rgaa5.accessibilite.numerique.gouv.fr/">rgaa5.accessibilite.numerique.gouv.fr</a> (bêta) · <a href="https://rgaa5.accessibilite.numerique.gouv.fr/notes/">note de révision 4.1.2 → 5</a> · <a href="https://github.com/DISIC/RGAA5">dépôt DISIC/RGAA5</a>.</p>
+</aside>
+</div>
+<div id="rgaa-5-list"></div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--rule);padding-block:28px 48px;font-size:13px;color:var(--mute)}
+footer p{margin:0 0 6px;max-width:90ch}
+.a11y{border:1px solid var(--rule);border-radius:12px;padding:16px 20px;margin:18px 0}
+.a11y h2{font-size:16px;letter-spacing:-.01em;color:var(--ink);margin-bottom:8px}
+</style>
+<footer><div class="wrap">
+<p>Sources : <a href="https://accessibilite.numerique.gouv.fr/">accessibilite.numerique.gouv.fr</a> et ses fichiers JSON (<a href="https://github.com/DISIC/accessibilite.numerique.gouv.fr/tree/main/RGAA">dépôt GitHub</a>, 4.1.1 et 4.1.2), <a href="https://github.com/DISIC/RGAA">DISIC/RGAA</a> (4.0 et 4.1), <a href="https://github.com/DISIC/rgaa_referentiel">DISIC/rgaa_referentiel</a> (RGAA 3 2017), <a href="https://github.com/DISIC/RGAA5">DISIC/RGAA5</a> (RGAA 5 bêta, licence etalab-2.0). Notes de révision officielles : <a href="https://accessibilite.numerique.gouv.fr/ressources/notes-de-revision-4-1/">4.0 → 4.1</a>, <a href="https://accessibilite.numerique.gouv.fr/ressources/notes-de-revision-4-1-2/">4.1 → 4.1.2</a>.</p>
+<section class="a11y" aria-labelledby="a11y-t">
+<h2 id="a11y-t">Accessibilité : partiellement conforme</h2>
+<p>Cette page vise le RGAA 4.1.2. Elle n’a pas fait l’objet d’un audit complet des 106 critères, et aucun taux de conformité n’est donc annoncé. Une auto-évaluation a été menée le 18 décembre 2026 avec l’outil automatique axe-core (modes clair et sombre), un test d’affichage à 320 px de large et une relecture du code. Les non-conformités relevées (contrastes, rôle des boutons de la chronologie, langue des intitulés WCAG en anglais, hiérarchie des titres, défilement horizontal) ont été corrigées.</p>
+<p>Restent à vérifier : la restitution par les lecteurs d’écran (NVDA, JAWS, VoiceOver), l’agrandissement à 200 %, la modification de l’espacement du texte (critère 10.12) et le parcours complet au clavier.</p>
+</section>
+<p>Contenus réutilisés sous Licence Ouverte Etalab. La version 4.1.2 affichée correspond à l’état actuel du référentiel publié, corrections orthotypographiques ultérieures comprises. Cette page n’est pas un document officiel : en cas de doute, le texte publié sur accessibilite.numerique.gouv.fr fait foi.</p>
+</div></footer>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TABS = {'3-2017':'rgaa-3','4.0':'rgaa-4-0','4.1':'rgaa-4-1','4.1.1':'rgaa-4-1-1','4.1.2':'rgaa-4-1-2','5-web':'rgaa-5','5-mobile':'rgaa-5','5-bureautique':'rgaa-5'};
+let DATA, V = {}, ORDER = [];
+const store = {get(k){try{return JSON.parse(localStorage.getItem('rgaa:'+k))}catch(e){return null}}, set(k,v){try{localStorage.setItem('rgaa:'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- markdown-lite ---------- */
+const slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’'`]/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function md(s, vid) {
+  let h = esc(s);
+  h = h.replace(/`([^`]+)`/g, (m, c) => '<code>' + c + '</code>');
+  h = h.replace(/\[([^\]]+)\]\(#([^)]+)\)/g, (m, t, a) => `<a class="gl" href="#" data-v="${vid}" data-g="${a}">${t}</a>`);
+  h = h.replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, (m, t, u) => `<a href="${u}">${t}</a>`);
+  h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  return h;
+}
+function blk(b, vid) {
+  if (typeof b === 'string') return '<p style="margin:0 0 6px">' + md(b, vid) + '</p>';
+  const k = b.ul ? 'ul' : 'ol';
+  return `<${k}>` + b[k].map(i => typeof i === 'string' ? '<li>' + md(i, vid) + '</li>' : blk(i, vid)).join('') + `</${k}>`;
+}
+/* plain text for diffs */
+const stripMd = s => String(s).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '');
+function flat(b, d = 0) {
+  if (typeof b === 'string') return stripMd(b);
+  const k = b.ul ? 'ul' : 'ol';
+  return b[k].map(i => typeof i === 'string' ? '  '.repeat(d) + '• ' + stripMd(i) : flat(i, d + 1)).join('\n');
+}
+const OK = new Set(['P', 'UL', 'OL', 'LI', 'CODE', 'STRONG', 'EM', 'BR', 'A', 'SPAN', 'ABBR']);
+function safe(h) {
+  const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html');
+  const walk = n => [...n.childNodes].map(c => c.nodeType === 3 ? esc(c.textContent) : c.nodeType !== 1 ? '' : !OK.has(c.tagName) ? walk(c)
+    : c.tagName === 'BR' ? '<br>' : c.tagName === 'A' ? walk(c) : `<${c.tagName.toLowerCase()}>${walk(c)}</${c.tagName.toLowerCase()}>`).join('');
+  return walk(d.body.firstChild);
+}
+const htmlText = h => { const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html'); $$('li', d).forEach(li => li.prepend('• ')); $$('p,li,br', d).forEach(e => e.append('\n')); return d.body.textContent.replace(/\n{2,}/g, '\n').trim(); };
+const testText = t => [stripMd(t.q), ...t.c.map(c => typeof c === 'string' ? '• ' + stripMd(c) : flat(c))].join('\n');
+const glText = g => g.h != null ? htmlText(g.h) : g.b.map(b => flat(b)).join('\n');
+
+/* ---------- loading ---------- */
+async function load() {
+  const r = await fetch('data.json'); const reader = r.body.getReader(); const parts = []; let n = 0;
+  for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); n += value.length; $('#load').textContent = `Chargement du référentiel… ${(n / 1e6).toFixed(1)} Mo reçus`; }
+  const txt = new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+  DATA = JSON.parse(txt);
+  DATA.versions.forEach(v => { V[v.id] = v; ORDER.push(v.id); v.byId = Object.fromEntries(v.data.criteria.map(c => [c.id, c])); });
+  $('#load').remove();
+  overview(); initCompare(); route();
+}
+
+/* ---------- overview ---------- */
+function stats(v) { const c = v.data.criteria; return {crit: c.length, tests: c.reduce((a, x) => a + x.tests.length, 0), aaa: c.filter(x => x.level === 'AAA').length, gl: v.data.glossary.length}; }
+function overview() {
+  const T5 = ['Refonte', 'Erratum', 'Erratum', 'Erratum', 'Refonte (bêta)'];
+  const ev = ORDER.filter(id => V[id].fam < 5).map(id => { const v = V[id], s = stats(v); return {go: TABS[id], y: v.date.slice(-4), name: v.short.replace(' (2017)', ''), cls: v.current ? 'cur' : '', info: `${s.crit} critères · ${s.tests} tests${s.aaa ? ` dont ${s.aaa} AAA` : ''}`}; });
+  { const w = stats(V['5-web']); ev.push({go: 'rgaa-5', y: '2026 · bêta', name: '5 bêta', cls: 'fut', info: `${w.crit} critères web · ${w.tests} tests · pas encore applicable`}); }
+  $('#steps').innerHTML = ev.map((e, i) => {
+    const t = T5[i], nxt = ev[i + 1];
+    return `<li><button class="ev ${e.cls}" data-go="${e.go}"><span class="y">${esc(e.y)}</span>
+      <span class="ax" aria-hidden="true"><span class="dot"></span>${nxt ? `<span class="ar${nxt.cls === 'fut' ? ' dash' : ''}"><span>${esc(t)}</span></span>` : ''}</span>
+      <b>${esc(e.name)}</b><small>${esc(e.info)}</small>${nxt ? `<span class="tl">↓ ${esc(t)}</span>` : ''}${nxt ? `<span class="sr">, puis ${esc(t.toLowerCase())} vers ${esc(nxt.name)}</span>` : ''}</button></li>`;
+  }).join('');
+  const T = [['3-2017','4.0','Refonte complète : passage à WCAG 2.1 et EN 301 549, retrait des critères AAA, nouveau nom. La numérotation change.'],
+    ['4.0','4.1','Erratum : corrections issues des tickets GitHub, de la plateforme d’évolution et de retours internes (ex. ajout du test 1.8.6, 5.6.4).'],
+    ['4.1','4.1.1','Premier erratum de la 4.1 : orthotypographie, accords, méthodologies de test (1.1.5, 4.5, 10.7.1…), glossaire.'],
+    ['4.1.1','4.1.2','Second erratum : intitulé du critère 10.11 précisé, 12.8 (C27), 13.3.1 reformulé… N’invalide pas les audits déjà réalisés.'],['4.1.2','5-web','Version bêta : WCAG 2.2 et EN 301 549 v4.1.1, 17 thématiques, critères reformulés en affirmations, nouveaux référentiels mobile et bureautique.']];
+  $('#trans').innerHTML = T.map(([a, b, txt]) => {
+    const r = diffAll(a, b, true), k = r.crit.filter(x => x.kind !== 'same' && (x.idb)).length, nb = V[b].data.criteria.length;
+    return `<article><h3>${esc(V[a].short)} → ${esc(V[b].short)}</h3><div class="k">${k}</div><p class="cap" style="margin:2px 0 8px">critères ${r.cross ? 'nouveaux ou modifiés' : 'modifiés'} sur ${nb}</p><p>${esc(txt)}</p><button data-cmp="${a}|${b}">Voir le diff</button></article>`;
+  }).join('');
+  const MC = ORDER.filter(id => V[id].fam < 5 || id === '5-web');
+  const rows = V['5-web'].data.topics.map(t => [t.n, t.name, MC.map(id => V[id].data.criteria.filter(c => c.t === t.n).length)]);
+  const mx = Math.max(...rows.flatMap(r => r[2]));
+  $('#matrix').innerHTML = `<thead><tr><th>Thématique</th>${MC.map(id => `<th>${esc(V[id].short)}</th>`).join('')}</tr></thead><tbody>` +
+    rows.map(([n, name, cs]) => `<tr><th scope="row">${n}. ${esc(name)}</th>${cs.map((c, i) => `<td class="v">${c || '—'}</td>`).join('')}</tr>`).join('') + '</tbody>';
+}
+
+/* ---------- version tabs ---------- */
+const built = {}; let HB = 'h3';
+function buildVersion(id) {
+  const v = V[id], s = stats(v), el = document.getElementById(TABS[id] + '-list') || document.getElementById(TABS[id]), H = v.fam === 5 ? 'h2' : 'h1', HT = v.fam === 5 ? 'h3' : 'h2'; HB = v.fam === 5 ? 'h4' : 'h3';
+  const hasM = Object.keys(v.data.method).length > 0;
+  el.innerHTML = `<div class="wrap"><div class="vhead"><div>${v.beta ? '<p class="beta">Version bêta</p>' : ''}<${H}>${esc(v.label)}</${H}><p>${esc(v.note)}</p>
+    <div class="meta"><span>Publication : ${esc(v.date)}</span><span>Base : WCAG ${esc(v.wcag)}</span><a href="${esc(v.src)}">Source officielle</a></div></div>
+    <div class="figs"><div><b>${s.crit}</b><span>critères</span></div><div><b>${s.tests}</b><span>tests</span></div><div><b>${s.gl}</b><span>entrées de glossaire</span></div></div></div>
+    <div class="tools">${v.fam === 5 ? `<div class="seg" role="group" aria-label="Référentiel">${['web', 'mobile', 'bureautique'].map(r => `<button type="button" data-ref="${r}" aria-pressed="${v.ref === r}">${r === 'mobile' ? 'Mobile' : r === 'web' ? 'Web' : 'Bureautique'}</button>`).join('')}</div>` : ''}<div class="seg" role="group" aria-label="Vue"><button type="button" aria-pressed="true" data-view="c">Critères</button><button type="button" aria-pressed="false" data-view="g">Glossaire</button></div>
+    <input type="search" id="q-${TABS[id]}" placeholder="Rechercher un critère, un test, une balise…" aria-label="Rechercher dans ${esc(v.label)}">
+    <select id="th-${TABS[id]}" aria-label="Thématique"><option value="">Toutes les thématiques</option>${v.data.topics.map(t => `<option value="${t.n}">${t.n}. ${esc(t.name)}</option>`).join('')}</select>
+    ${id === '3-2017' ? `<select id="lv-${TABS[id]}" aria-label="Niveau"><option value="">Tous niveaux</option><option>A</option><option>AA</option><option>AAA</option></select>` : ''}
+    <button type="button" class="ghost" data-act="open">Tout déplier</button>
+    <span class="count" aria-live="polite"></span></div>
+    <div class="cv">${v.data.topics.map(t => `<div class="theme" data-t="${t.n}"><${HT}><span>${t.n}.</span> ${esc(t.name)}</${HT}>${v.data.criteria.filter(c => c.t === t.n).map(c => critHTML(c, v, hasM)).join('')}</div>`).join('')}
+    ${hasM ? '' : `<p class="cap">Les méthodologies de test au format structuré ne sont publiées que pour les versions 4.1 à 4.1.2.</p>`}</div>
+    <div class="gv" hidden><dl class="gloss">${v.data.glossary.map(g => `<dt id="g-${TABS[id]}-${esc(g.slug || slug(g.term))}" data-s="${esc(slug(g.term))}">${md(g.term, id)}</dt><dd>${g.h != null ? safe(g.h) :g.b.map(b => blk(b, id)).join('')}</dd>`).join('')}</dl></div></div>`;
+  const q = $('input[type=search]', el), th = $('select[id^=th-]', el), lv = $('select[id^=lv-]', el), cnt = $('.count', el);
+  const saved = store.get('f-' + id) || {}; q.value = saved.q || ''; th.value = saved.t || ''; if (lv) lv.value = saved.l || '';
+  function filter() {
+    const view = $('[data-view][aria-pressed=true]', el).dataset.view, needle = q.value.trim().toLowerCase();
+    store.set('f-' + id, {q: q.value, t: th.value, l: lv?.value});
+    if (view === 'g') {
+      let n = 0; $$('dl.gloss dt', el).forEach(dt => { const dd = dt.nextElementSibling, ok = !needle || (dt.textContent + dd.textContent).toLowerCase().includes(needle); dt.hidden = dd.hidden = !ok; n += ok; });
+      cnt.textContent = n + ' entrées'; return;
+    }
+    let n = 0;
+    $$('.theme', el).forEach(t => {
+      let any = 0;
+      $$('details.crit', t).forEach(d => { const ok = (!th.value || t.dataset.t === th.value) && (!lv || !lv.value || d.dataset.l === lv.value) && (!needle || d.dataset.id === needle || d.textContent.toLowerCase().includes(needle)); d.hidden = !ok; any += ok; if (ok && needle && needle.length > 2) d.open = true; });
+      t.hidden = !any; n += any;
+    });
+    cnt.textContent = n + ' critère' + (n > 1 ? 's' : '');
+  }
+  q.addEventListener('input', filter); th.addEventListener('change', filter); lv?.addEventListener('change', filter);
+  $$('[data-view]', el).forEach(b => b.addEventListener('click', () => {
+    $$('[data-view]', el).forEach(x => x.setAttribute('aria-pressed', x === b)); const g = b.dataset.view === 'g';
+    $('.cv', el).hidden = g; $('.gv', el).hidden = !g; th.hidden = g; if (lv) lv.hidden = g; $('[data-act=open]', el).hidden = g; filter();
+  }));
+  $('[data-act=open]', el).addEventListener('click', e => { const open = e.target.textContent === 'Tout déplier'; $$('details.crit:not([hidden])', el).forEach(d => d.open = open); e.target.textContent = open ? 'Tout replier' : 'Tout déplier'; });
+  $$('[data-ref]', el).forEach(b => b.addEventListener('click', () => { buildVersion('5-' + b.dataset.ref); $('[data-ref="' + b.dataset.ref + '"]', el).focus(); }));
+  filter(); built[TABS[id]] = id;
+}
+function critHTML(c, v, hasM) {
+  const id = v.id;
+  return `<details class="crit" data-id="${esc(c.id)}" data-l="${esc(c.level || '')}" id="c-${TABS[id]}-${c.id.replace('.', '-')}"><summary><span class="id">${esc(c.id)}</span><span>${md(stripMd(c.title), id)}</span>${c.level ? `<span class="lv">${esc(c.level)}</span>` : '<span></span>'}</summary>
+  <div class="body"><${HB}>Tests</${HB}>${c.tests.map(t => `<div class="test"><b>${esc(t.id)}</b> ${md(t.q, id)}${t.c.length ? '<ul>' + t.c.map(x => typeof x === 'string' ? '<li>' + md(x, id) + '</li>' : '<li style="list-style:none">' + blk(x, id) + '</li>').join('') + '</ul>' : ''}
+   ${hasM && v.data.method[t.id] ? `<details class="meth"><summary>Méthodologie du test ${esc(t.id)}</summary><div class="mtxt">${md(v.data.method[t.id], id)}</div></details>` : ''}</div>`).join('')}
+  ${c.pc.length ? '<'+HB+'>Cas particuliers</'+HB+'>' + c.pc.map(b => blk(b, id)).join('') : ''}
+  ${c.tn.length ? '<'+HB+'>Notes techniques</'+HB+'>' + c.tn.map(b => blk(b, id)).join('') : ''}
+  ${c.wcag.length ? '<'+HB+'>Correspondances WCAG</'+HB+'><div class="chips">' + c.wcag.map(w => `<span lang="en">${esc(w)}</span>`).join('') + '</div>' : ''}
+  ${c.tech.length ? '<'+HB+'>Techniques WCAG</'+HB+'><div class="chips">' + c.tech.map(w => `<span>${esc(w)}</span>`).join('') + '</div>' : ''}</div></details>`;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.gl'); if (!a) return;
+  e.preventDefault(); const id = a.dataset.v, el = document.getElementById(TABS[id]);
+  if (built[TABS[id]] && built[TABS[id]] !== id) buildVersion(id);
+  if (!el) return;
+  show(TABS[id]); $('[data-view=g]', el).click(); $('input[type=search]', el).value = ''; $('[data-view=g]', el).click();
+  const want = a.dataset.g;
+  let dt = document.getElementById(`g-${TABS[id]}-${want}`) || $$('dl.gloss dt', el).find(d => d.dataset.s === want) || $$('dl.gloss dt', el).find(d => want.startsWith(d.dataset.s) || d.dataset.s.startsWith(want));
+  if (dt) { $$('dt.hit', el).forEach(x => x.classList.remove('hit')); dt.classList.add('hit'); dt.scrollIntoView({block: 'start'}); dt.tabIndex = -1; dt.focus({preventScroll: true}); }
+});
+
+/* ---------- diff engine ---------- */
+const typo = s => String(s ?? '').replace(/[’‘ʼ]/g, "'").replace(/[“”«»]/g, '"').replace(/[\u00a0\u202f\u2009]/g, ' ').replace(/…/g, '...').replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/ ([;:?!])/g, '$1').replace(/(\d) (px|%)/g, '$1$2').trim();
+const tok = s => s.match(/`[^`\n]*`|[\p{L}\p{N}_-]+|\n|\s+|./gu) || [];
+function wdiff(a, b) {
+  const A = tok(a), B = tok(b); let p = 0, sa = A.length, sb = B.length;
+  while (p < sa && p < sb && A[p] === B[p]) p++;
+  while (sa > p && sb > p && A[sa - 1] === B[sb - 1]) { sa--; sb--; }
+  const mA = A.slice(p, sa), mB = B.slice(p, sb), out = [];
+  if (p) out.push([0, A.slice(0, p).join('')]);
+  if (mA.length * mB.length > 2.5e6) { out.push([-1, mA.join('')], [1, mB.join('')]); }
+  else {
+    const n = mA.length, m = mB.length, L = Array.from({length: n + 1}, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = mA[i] === mB[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    let i = 0, j = 0; const push = (t, s) => { const l = out[out.length - 1]; if (l && l[0] === t) l[1] += s; else out.push([t, s]); };
+    while (i < n && j < m) { if (mA[i] === mB[j]) { push(0, mA[i]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) push(-1, mA[i++]); else push(1, mB[j++]); }
+    while (i < n) push(-1, mA[i++]); while (j < m) push(1, mB[j++]);
+  }
+  if (sa < A.length) out.push([0, A.slice(sa).join('')]);
+  // merge tiny equal runs between changes for readability
+  const res = [];
+  for (let k = 0; k < out.length; k++) {
+    const [t, s] = out[k];
+    if (t === 0 && k > 0 && k < out.length - 1 && /^\s*$/.test(s) && out[k - 1][0] && out[k + 1][0]) { res.push([-1, s], [1, s]); continue; }
+    res.push([t, s]);
+  }
+  const fin = []; for (const [t, s] of res) { const l = fin[fin.length - 1]; if (l && l[0] === t) l[1] += s; else fin.push([t, s]); }
+  // reorder so deletions precede insertions inside each change run
+  const ord = []; let buf = [];
+  const flush = () => { const d = buf.filter(x => x[0] < 0).map(x => x[1]).join(''), a = buf.filter(x => x[0] > 0).map(x => x[1]).join(''); if (d) ord.push([-1, d]); if (a) ord.push([1, a]); buf = []; };
+  for (const x of fin) { if (x[0] === 0) { flush(); ord.push(x); } else buf.push(x); } flush();
+  return ord;
+}
+const codeify = s => esc(s).replace(/`([^`\n]+)`/g, '<code>$1</code>');
+function inl(d) { return d.map(([t, s]) => t === 0 ? codeify(s) : t > 0 ? `<ins><span class="sr">[ajout : </span>${codeify(s)}<span class="sr">]</span></ins>` : `<del><span class="sr">[suppression : </span>${codeify(s)}<span class="sr">]</span></del>`).join(''); }
+function sideBy(d, va, vb) { return `<div class="side"><div data-v="${esc(va)}">${d.filter(x => x[0] <= 0).map(([t, s]) => t ? `<del>${codeify(s)}</del>` : codeify(s)).join('')}</div><div data-v="${esc(vb)}">${d.filter(x => x[0] >= 0).map(([t, s]) => t ? `<ins>${codeify(s)}</ins>` : codeify(s)).join('')}</div></div>`; }
+
+const cache = new Map();
+function diffAll(a, b, ty) {
+  const key = a + '|' + b + '|' + ty; if (cache.has(key)) return cache.get(key);
+  const A = V[a], B = V[b], N = ty ? typo : (s => String(s ?? '').trim());
+  const cross = A.fam !== B.fam;
+  const fld = (x, y) => { const p = N(x), q = N(y); return p === q ? null : {a: p, b: q}; };
+  const crit = [];
+  const tests = c => c ? c.tests.map(testText).join('\n') : '';
+  const blocksT = arr => (arr || []).map(x => flat(x)).join('\n');
+  const setD = (x, y) => { const nx = (x || []).map(s => s.split(' ')[0]), ny = (y || []).map(s => s.split(' ')[0]); const add = (y || []).filter((s, i) => !nx.includes(ny[i])), rem = (x || []).filter((s, i) => !ny.includes(nx[i])); return add.length || rem.length ? {add, rem} : null; };
+  let pairs;
+  if (!cross) pairs = [...new Set([...A.data.criteria.map(c => c.id), ...B.data.criteria.map(c => c.id)])].map(id => [A.byId[id], B.byId[id]]);
+  else {
+    const aLo = A.fam < B.fam, lo = aLo ? A : B, hi = aLo ? B : A, used = new Set();
+    const look = id => { if (hi.fam === 4) return DATA.map3to4[id]?.[0]; const k4 = DATA.map4to5[id]?.[0]; return lo.fam === 4 ? k4 : k4 && DATA.map3to4[k4]?.[0]; };
+    const pH = hi.data.criteria.map(c => { const k = look(c.id); const cl = k ? lo.byId[k] : null; if (cl) used.add(cl.id); return [cl, c]; });
+    const lone = lo.data.criteria.filter(c => !used.has(c.id)).map(c => [c, null]);
+    pairs = [...pH, ...lone].map(([cl, ch]) => aLo ? [cl, ch] : [ch, cl]);
+    pairs.sort((x, y) => { const k = c => (c[1] || c[0]).id.split('.').map(Number); const [p, q] = [k(x), k(y)]; return p[0] - q[0] || p[1] - q[1]; });
+  }
+  for (const [ca, cb] of pairs) {
+    const r = {id: (cb || ca).id, ida: ca?.id, idb: cb?.id, t: (cb || ca).t, title: stripMd((cb || ca).title), kind: !ca ? 'add' : !cb ? 'rem' : 'same', rows: []};
+    if (ca && cb) {
+      const tt = fld(stripMd(ca.title), stripMd(cb.title)); if (tt) r.rows.push({s: 'crit', lbl: 'Intitulé du critère', ...tt});
+      if (cross) { const x = fld(tests(ca), tests(cb)); if (x) r.rows.push({s: 'crit', lbl: `Tests (${ca.tests.length} → ${cb.tests.length})`, ...x}); }
+      else {
+        const ids = [...new Set([...ca.tests.map(t => t.id), ...cb.tests.map(t => t.id)])];
+        for (const tid of ids) {
+          const ta = ca.tests.find(t => t.id === tid), tb = cb.tests.find(t => t.id === tid);
+          if (!ta) r.rows.push({s: 'crit', lbl: `Test ${tid} ajouté`, a: '', b: N(testText(tb)), add: 1});
+          else if (!tb) r.rows.push({s: 'crit', lbl: `Test ${tid} supprimé`, a: N(testText(ta)), b: '', rem: 1});
+          else { const x = fld(testText(ta), testText(tb)); if (x) r.rows.push({s: 'crit', lbl: `Test ${tid}`, ...x}); }
+          const ma = A.data.method[tid], mb = B.data.method[tid];
+          if (Object.keys(A.data.method).length && Object.keys(B.data.method).length) { const x = fld(stripMd(ma || ''), stripMd(mb || '')); if (x) r.rows.push({s: 'meth', lbl: `Méthodologie du test ${tid}`, ...x}); }
+        }
+      }
+      const pc = fld(blocksT(ca.pc), blocksT(cb.pc)); if (pc) r.rows.push({s: 'pc', lbl: 'Cas particuliers', ...pc});
+      const tn = fld(blocksT(ca.tn), blocksT(cb.tn)); if (tn) r.rows.push({s: 'pc', lbl: 'Notes techniques', ...tn});
+      const w = setD(ca.wcag, cb.wcag); if (w) r.rows.push({s: 'ref', lbl: 'Critères WCAG', set: w});
+      const te = setD(ca.tech, cb.tech); if (te) r.rows.push({s: 'ref', lbl: 'Techniques WCAG', set: te});
+      if (r.rows.length) r.kind = 'mod';
+    }
+    crit.push(r);
+  }
+  const ga = new Map(A.data.glossary.map(g => [typo(stripMd(g.term)).toLowerCase(), g])), gb = new Map(B.data.glossary.map(g => [typo(stripMd(g.term)).toLowerCase(), g]));
+  const gl = [];
+  for (const k of new Set([...ga.keys(), ...gb.keys()])) {
+    const x = ga.get(k), y = gb.get(k), term = stripMd((y || x).term);
+    if (!x) gl.push({term, kind: 'add', b: N(glText(y)), a: ''});
+    else if (!y) gl.push({term, kind: 'rem', a: N(glText(x)), b: ''});
+    else { const f = fld(glText(x), glText(y)); if (f) gl.push({term, kind: 'mod', ...f}); }
+  }
+  gl.sort((p, q) => p.term.localeCompare(q.term, 'fr'));
+  const res = {crit, gl, cross}; cache.set(key, res); return res;
+}
+
+/* ---------- compare UI ---------- */
+let LIMIT = 40;
+function initCompare() {
+  const opts = ORDER.filter(id => !/5-(mobile|bureautique)/.test(id)).map(id => `<option value="${id}">${esc(V[id].label)}</option>`).join('');
+  $('#ca').innerHTML = opts; $('#cb').innerHTML = opts;
+  const s = store.get('cmp') || {}; $('#ca').value = s.a || '4.1'; $('#cb').value = s.b || '4.1.2';
+  ['otypo', 'oside', 's-crit', 's-pc', 's-ref', 's-meth', 's-gl'].forEach(k => { if (s[k] != null) $('#' + k).checked = s[k]; });
+  $('#presets').innerHTML = [['4.1.2', '5-web'], ['4.1.1', '4.1.2'], ['4.1', '4.1.2'], ['4.0', '4.1'], ['4.0', '4.1.2'], ['3-2017', '4.0']].map(([a, b]) => `<button type="button" data-cmp="${a}|${b}">${esc(V[a].short)} → ${esc(V[b].short)}</button>`).join('');
+  $$('#comparer select, #comparer input[type=checkbox]').forEach(e => e.addEventListener('change', () => { LIMIT = 40; renderCompare(); }));
+  let tm; $('#cq').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { LIMIT = 40; renderCompare(); }, 200); });
+  $('#swap').addEventListener('click', () => { const a = $('#ca').value; $('#ca').value = $('#cb').value; $('#cb').value = a; LIMIT = 40; renderCompare(); });
+  renderCompare();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cmp]'); if (!b) return;
+  const [a, c] = b.dataset.cmp.split('|'); $('#ca').value = a; $('#cb').value = c; LIMIT = 40; renderCompare(); show('comparer'); $('#comparer').scrollIntoView();
+});
+function renderCompare() {
+  const a = $('#ca').value, b = $('#cb').value, ty = $('#otypo').checked, side = $('#oside').checked;
+  const on = k => $('#s-' + k).checked, q = $('#cq').value.trim().toLowerCase();
+  store.set('cmp', Object.fromEntries([['a', a], ['b', b], ...['otypo', 'oside', 's-crit', 's-pc', 's-ref', 's-meth', 's-gl'].map(k => [k, $('#' + k).checked])]));
+  if (a === b) { $('#csum').innerHTML = ''; $('#cnote').innerHTML = '<p class="note">Choisissez deux versions différentes.</p>'; $('#cout').innerHTML = ''; return; }
+  const ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
+  const R = diffAll(a, b, ty), va = V[a].short, vb = V[b].short;
+  const crit = R.crit.map(c => ({...c, rows: c.rows.filter(r => on(r.s))})).filter(c => c.kind === 'add' || c.kind === 'rem' || c.rows.length)
+    .filter(c => !q || c.id === q || c.ida === q || c.idb === q || (c.title + ' ' + c.rows.map(r => r.lbl + ' ' + r.a + ' ' + r.b).join(' ')).toLowerCase().includes(q));
+  const gl = on('gl') ? R.gl.filter(g => !q || (g.term + ' ' + g.a + ' ' + g.b).toLowerCase().includes(q)) : [];
+  const rowsAll = crit.flatMap(c => c.rows);
+  const n = {mod: crit.filter(c => c.kind === 'mod').length, add: crit.filter(c => c.kind === 'add').length, rem: crit.filter(c => c.kind === 'rem').length,
+    tmod: rowsAll.filter(r => r.lbl.startsWith('Test ') && !r.add && !r.rem).length, tadd: rowsAll.filter(r => r.add).length, trem: rowsAll.filter(r => r.rem).length,
+    meth: rowsAll.filter(r => r.s === 'meth').length, gl: gl.length};
+  const fig = (v, l, r) => `<div><b class="${r ? 'r' : ''}">${v}</b><span>${l}</span></div>`;
+  $('#csum').innerHTML = R.cross
+    ? fig(n.mod, 'critères rapprochés et modifiés', 1) + fig(n.add, `critères de ${vb} sans équivalent en ${va}`) + fig(n.rem, `critères de ${va} sans équivalent identifié en ${vb}`) + fig(n.gl, 'entrées de glossaire différentes')
+    : fig(n.mod, 'critères modifiés', 1) + fig(n.tmod, 'tests modifiés') + fig(n.tadd, 'tests ajoutés') + fig(n.trem, 'tests supprimés') + fig(n.meth, 'méthodologies modifiées') + fig(n.gl, 'entrées de glossaire différentes');
+  let note = '';
+  if (ia > ib) note += `<p class="note">Comparaison à rebours : « ${esc(V[a].label)} » est plus récente que « ${esc(V[b].label)} ».</p>`;
+  if (R.cross) note += `<p class="note">Ces deux versions n’ont pas la même numérotation. Chaque critère est rapproché du critère le plus proche de l’autre version (similarité du texte, critères WCAG communs${V[a].fam === 5 || V[b].fam === 5 ? ', critères nouveaux et fusions listés dans la note de révision du RGAA 5' : ''}). Ce rapprochement est indicatif : les notes de révision officielles font foi${V[a].fam === 5 || V[b].fam === 5 ? ', et la DINUM annonce des tables de correspondance à venir' : ''}.</p>`;
+  if (V[a].beta || V[b].beta) note += `<p class="note"><strong>RGAA 5 en version bêta</strong> : ce texte n’est pas encore applicable et peut encore évoluer. Comparaison faite sur le référentiel web.</p>`;
+  if (on('meth') && (!Object.keys(V[a].data.method).length || !Object.keys(V[b].data.method).length)) note += `<p class="note">Méthodologies non comparées : elles ne sont publiées en format structuré que pour les versions 4.1 à 4.1.2.</p>`;
+  $('#cnote').innerHTML = note;
+  const D = (r) => { if (r.set) return `<div class="chips" lang="en">${r.set.rem.map(x => `<span><del lang="fr"><span class="sr">[retiré : </span>${esc(x)}<span class="sr">]</span></del></span>`).join('')}${r.set.add.map(x => `<span><ins lang="fr"><span class="sr">[ajouté : </span>${esc(x)}<span class="sr">]</span></ins></span>`).join('')}</div>`;
+    const d = wdiff(r.a, r.b); return side ? sideBy(d, va, vb) : `<div class="dtxt">${inl(d)}</div>`; };
+  const TAG = {mod: '<span class="tag mod">modifié</span>', add: '<span class="tag add">ajouté</span>', rem: '<span class="tag rem">supprimé</span>'};
+  const label = c => R.cross ? (c.ida && c.idb ? `${esc(c.ida)} → ${esc(c.idb)}` : esc(c.ida || c.idb)) : esc(c.id);
+  const card = c => {
+    const whole = c.kind !== 'mod' ? (() => { const cc = (c.kind === 'add' ? V[b] : V[a]).byId[c.kind === 'add' ? c.idb : c.ida]; return `<div class="drow"><div class="dtxt">${inl([[c.kind === 'add' ? 1 : -1, stripMd(cc.title) + '\n' + cc.tests.map(t => t.id + ' — ' + testText(t)).join('\n')]])}</div></div>`; })() : '';
+    return `<article class="dcard"><header><b>${label(c)}</b>${TAG[c.kind]}<span class="t">${esc(c.title)}</span></header>${whole}${c.rows.map(r => `<div class="drow"><div class="lbl">${esc(r.lbl)}</div>${D(r)}</div>`).join('')}</article>`;
+  };
+  const topics = (V[a].fam === 5 || V[b].fam === 5 ? V['5-web'] : V['4.1.2']).data.topics; let html = '', shown = 0;
+  for (const t of topics) {
+    const cs = crit.filter(c => c.t === t.n); if (!cs.length) continue;
+    const take = cs.slice(0, Math.max(0, LIMIT - shown)); shown += take.length;
+    if (take.length) html += `<div class="grp"><h2>${t.n}. ${esc(t.name)} <span class="cap" style="font-size:14px;font-weight:400">${cs.length} critère${cs.length > 1 ? 's' : ''}</span></h2>${take.map(card).join('')}</div>`;
+  }
+  if (crit.length > shown) html += `<button class="more" id="more" type="button">Afficher les ${crit.length - shown} critères suivants</button>`;
+  if (gl.length) html += `<div class="grp"><h2>Glossaire <span class="cap" style="font-size:14px;font-weight:400">${gl.length} entrée${gl.length > 1 ? 's' : ''}</span></h2>${gl.map(g => `<article class="dcard"><header><b>${esc(g.term)}</b>${TAG[g.kind]}</header><div class="drow">${D(g)}</div></article>`).join('')}</div>`;
+  if (!crit.length && !gl.length) html = `<p class="empty">Aucune différence ${q ? 'pour ce filtre' : 'dans les sections choisies'}${ty ? ' (différences typographiques ignorées — décochez l’option pour les voir)' : ''}.</p>`;
+  $('#cout').innerHTML = html;
+  $('#more')?.addEventListener('click', () => { LIMIT += 60; renderCompare(); });
+}
+
+/* ---------- tabs & routing ---------- */
+const tabs = $$('[role=tab]');
+function show(pid, push = true) {
+  if (!document.getElementById(pid)) pid = 'apercu';
+  const vid = Object.keys(TABS).find(k => TABS[k] === pid);
+  if (vid && DATA && !built[pid]) buildVersion(vid);
+  tabs.forEach(t => { const on = t.getAttribute('aria-controls') === pid; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) t.scrollIntoView({block: 'nearest', inline: 'nearest'}); });
+  $$('[role=tabpanel]').forEach(p => p.hidden = p.id !== pid);
+  if (push && location.hash !== '#' + pid) history.replaceState(null, '', pid === 'apercu' ? location.pathname + location.search : '#' + pid);
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => { show(t.getAttribute('aria-controls')); window.scrollTo(0, 0); });
+  t.addEventListener('keydown', e => {
+    const k = {ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99}[e.key]; if (!k) return; e.preventDefault();
+    const j = k === -99 ? 0 : k === 99 ? tabs.length - 1 : (i + k + tabs.length) % tabs.length; tabs[j].focus(); tabs[j].click();
+  });
+});
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { show(g.dataset.go); window.scrollTo(0, 0); } });
+function route() { show(location.hash.slice(1) || 'apercu', false); }
+addEventListener('hashchange', route);
+load().catch(err => { $('#load').textContent = 'Le référentiel n’a pas pu être chargé : ' + err.message; });
+}
+</script>
+</body>
+</html>
